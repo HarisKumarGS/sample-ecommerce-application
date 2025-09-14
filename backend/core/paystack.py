@@ -50,11 +50,10 @@ class PaystackClient:
 
     async def verify_payment(self, payment_ref):
         try:
-            rsp = await self.client.get(url=f"transaction/verify/{payment_ref}")
+            rsp = await self.client.get(url=f"transaction/verify/{payment_ref}", timeout=30)
             rsp_data = rsp.json()["data"]
 
-        except Exception as e:
-            logger.error(e)
+        except Exception as e:            logger.error(e)
 
         return rsp_data
 
