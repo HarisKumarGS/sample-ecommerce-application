@@ -50,14 +50,16 @@ class PaystackClient:
 
     async def verify_payment(self, payment_ref):
         try:
-            rsp = await self.client.get(url=f"transaction/verify/{payment_ref}")
+            rsp = await self.client.get(
+                url=f"transaction/verify/{payment_ref}",
+                timeout=60  # Increase the timeout to 60 seconds
+            )
             rsp_data = rsp.json()["data"]
 
-        except Exception as e:
+        except (httpx.ReadTimeout, Exception) as e:
             logger.error(e)
 
         return rsp_data
-
 
 def get_paystack():
     return PaystackClient()
